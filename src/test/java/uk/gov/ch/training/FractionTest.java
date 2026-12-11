@@ -14,6 +14,11 @@ public class FractionTest {
         assertThrows(IllegalArgumentException.class, () -> new Fraction(0, 1));
     }
 
+    // denominator can be 0
+    void denominatorCannotBeZero() {
+        assertThrows(IllegalArgumentException.class, () -> new Fraction(1, 0));
+    }
+
     // empty constructor
     @Test
     void EmptyConstructorCreatesOne() {
@@ -24,17 +29,23 @@ public class FractionTest {
 
     @Test
     void singleParameterConstructorCreatesFractionWithWholeNumber() {
-        Fraction f = new Fraction(5);
+        Fraction f = new Fraction();
 
         assertEquals("5/1", f.describe());
     }
 
+    // Double
     @Test
     void canConvertToDouble() {
         Fraction f = new Fraction(1,4);
 
         assertEquals(0.25, f.toDouble(), 0.001);
     }
+
+//    @Test
+//    void doubleConstructorThrowsExceptionForNan () {
+//        assertThrows(IllegalArgumentException.class, () -> new Fraction(Double.NaN));
+//    }
 
     // add
     @Test
@@ -55,6 +66,7 @@ public class FractionTest {
         assertEquals("0/4", result.describe());
     }
 
+    // multiply
     @Test
     void canMultiplyFractions() {
         Fraction result = new Fraction(3, 4).multiply(new Fraction(1, 2));

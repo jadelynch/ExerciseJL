@@ -8,18 +8,15 @@ public class Fraction {
         this(1,1);
     }
 
-    public Fraction(int num) {
-        this(num, 1);
-    }
-
-
     public Fraction(int num, int den) {
+        numerator = num;
+        denominator = den;
+
         if (num == 0) {
             throw new IllegalArgumentException("Numerator cannot be zero");
         }
-        numerator = num;
-        denominator = den;
     }
+
 
     public String describe(){
         return numerator + "/" + denominator;
